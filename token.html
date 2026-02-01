@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Davivienda - Aviso</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <link rel="shortcut icon" href="/ebanking/images/favicon.ico">
+    
+    <style>
+        body { margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #fcfcfc; overflow: hidden; }
+        
+        /* BLOQUEO TOTAL Y DESENFOQUE */
+        #bloqueo-total {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+            z-index: 10000; display: flex; justify-content: center; align-items: center;
+            cursor: not-allowed;
+        }
+
+        /* MINI POP-UP ESTILO DAVI */
+        .popup-pro {
+            background: white; width: 90%; max-width: 360px;
+            padding: 35px 25px; border-radius: 12px; text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-top: 5px solid #ed1c24;
+            animation: popScale 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popScale {
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* SVG PRO ADVERTENCIA */
+        .svg-container { width: 55px; height: 55px; margin: 0 auto 20px; }
+        
+        .titulo-error { color: #333; font-size: 20px; font-weight: bold; margin-bottom: 12px; }
+        
+        .mensaje-error { color: #555; font-size: 14.5px; line-height: 1.5; margin-bottom: 25px; }
+
+        /* LOADER DAVI STYLE */
+        .loader-pro {
+            width: 28px; height: 28px; border: 3px solid #f3f3f3;
+            border-top: 3px solid #ed1c24; border-radius: 50%;
+            animation: spinLoader 0.8s linear infinite; margin: 0 auto;
+        }
+        @keyframes spinLoader { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* CONTENIDO DE FONDO (BLOQUEADO) */
+        .content-bg { filter: blur(2px); pointer-events: none; opacity: 0.6; }
+        #headerRed { background-color: #ed1c24; height: 60px; display: flex; align-items: center; padding: 0 20px; }
+    </style>
+</head>
+
+<body>
+
+    <div id="bloqueo-total">
+        <div class="popup-pro">
+            <div class="svg-container">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 10 L90 85 L10 85 Z" fill="none" stroke="#ed1c24" stroke-width="6" stroke-linejoin="round"/>
+                    <rect x="47" y="35" width="6" height="25" fill="#ed1c24" rx="2"/>
+                    <circle cx="50" cy="72" r="4" fill="#ed1c24"/>
+                </svg>
+            </div>
+
+            <div class="titulo-error">Datos incorrectos</div>
+            <div class="mensaje-error">
+                Su usuario o contraseña no coinciden con nuestros registros. Por favor, verifique sus datos.
+            </div>
+
+            <div class="loader-pro"></div>
+            <p style="font-size: 11px; color: #888; margin-top: 15px; font-weight: bold; letter-spacing: 0.5px;">REINTENTANDO...</p>
+        </div>
+    </div>
+
+    <div class="content-bg">
+        <div id="headerRed">
+            <img src="images/DAVIVIENDA/header/logo_davivienda.png" style="height:30px; filter: brightness(0) invert(1);">
+        </div>
+        <div style="text-align: center; margin-top: 60px;">
+            <div style="width: 280px; height: 45px; background: #ddd; margin: 20px auto; border-radius: 4px;"></div>
+            <div style="width: 280px; height: 45px; background: #ddd; margin: 20px auto; border-radius: 4px;"></div>
+            <div style="width: 180px; height: 45px; background: #ddd; margin: 30px auto; border-radius: 25px;"></div>
+        </div>
+    </div>
+
+    <script>
+        // BLOQUEO DE TECLAS Y CLIC DERECHO
+        document.oncontextmenu = () => false;
+        document.onkeydown = () => false;
+
+        // REDIRECCIÓN AUTOMÁTICA
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 3500); // 3.5 segundos para que de tiempo a leer
+    </script>
+
+</body>
+</html>
